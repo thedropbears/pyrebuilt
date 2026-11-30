@@ -1,4 +1,3 @@
-import math
 from typing import override
 
 import magicbot
@@ -7,11 +6,12 @@ import wpilib
 import wpilib.event
 from magicbot import tunable
 
-from autonomous.auto_base import AutoBase
+from components.shooter import ShooterComponent
 
 
 class MyRobot(magicbot.MagicRobot):
-    # this is for information day and allows us to permanently make the lights rainbow while disabled
+    output_voltage = tunable(1.0)
+    shooter: ShooterComponent
 
     @override
     def createObjects(self) -> None:
@@ -38,7 +38,10 @@ class MyRobot(magicbot.MagicRobot):
 
     @override
     def teleopInit(self) -> None:
-        pass
+        if self.gamepad.getAButton():
+            self.shooter.shoot(self.output_voltage)
+
+        self.shooter.execute()
 
     @override
     def teleopPeriodic(self) -> None:
