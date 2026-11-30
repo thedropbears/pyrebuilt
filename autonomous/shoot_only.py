@@ -1,7 +1,7 @@
+from controllers.conductor import Conductor
 from magicbot import AutonomousStateMachine, timed_state
 
 from autonomous.auto_purge_base import AutoPurgeBase
-from controllers.conductor import Conductor
 
 
 class ShootOnly(AutonomousStateMachine):

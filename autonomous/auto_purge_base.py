@@ -4,14 +4,14 @@ from typing import override
 import choreo
 import wpilib
 from choreo.trajectory import SwerveSample, SwerveTrajectory
+from components.chassis import ChassisComponent
+from controllers.conductor import Conductor
 from magicbot import AutonomousStateMachine, state, timed_state
 from wpilib import RobotBase
 from wpimath.controller import PIDController
 from wpimath.geometry import Pose2d
 from wpimath.kinematics import ChassisSpeeds
 
-from components.chassis import ChassisComponent
-from controllers.conductor import Conductor
 from utilities import game
 
 heading_controller = PIDController(1.0, 0.0, 0.0)
