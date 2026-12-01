@@ -10,7 +10,7 @@ from components.shooter import ShooterComponent
 
 
 class MyRobot(magicbot.MagicRobot):
-    output_voltage = tunable(1.0)
+    output_voltage = tunable(6.0)
     shooter: ShooterComponent
 
     @override
@@ -38,14 +38,12 @@ class MyRobot(magicbot.MagicRobot):
 
     @override
     def teleopInit(self) -> None:
-        if self.gamepad.getAButton():
-            self.shooter.shoot(self.output_voltage)
-
-        self.shooter.execute()
+        pass
 
     @override
     def teleopPeriodic(self) -> None:
-        pass
+        if self.gamepad.getAButton():
+            self.shooter.shoot(self.output_voltage)
 
     @override
     def testPeriodic(self) -> None:

@@ -6,7 +6,7 @@ from ids import SparkId
 class ShooterComponent:
     desired_voltage = 0.0
 
-    def init(self) -> None:
+    def __init__(self) -> None:
         self.motor = SparkMax(SparkId.SHOOTER, SparkMax.MotorType.kBrushless)
         motor_configs = SparkMaxConfig()
         motor_configs.setIdleMode(SparkMaxConfig.IdleMode.kBrake)
