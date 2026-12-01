@@ -42,7 +42,7 @@ class MyRobot(magicbot.MagicRobot):
 
     @override
     def teleopPeriodic(self) -> None:
-        if self.gamepad.getAButton():
+        if self.codriver_joystick.getTrigger():
             self.shooter.shoot(self.output_voltage)
 
     @override
