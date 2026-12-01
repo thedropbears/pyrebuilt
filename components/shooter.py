@@ -17,10 +17,7 @@ class ShooterComponent:
         )
 
     def shoot(self, desired_voltage) -> None:
-        self.desired_voltage = desired_voltage
+        pass
 
     def execute(self) -> None:
-        output_voltage = 0.0
-        output_voltage = self.desired_voltage
-        self.motor.setVoltage(output_voltage)
-        self.desired_voltage = 0.0
+        pass
