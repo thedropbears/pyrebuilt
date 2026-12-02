@@ -1,5 +1,6 @@
 import math
 
+from magicbot import feedback, tunable
 from phoenix6.configs import (
     CANdiConfiguration,
     DigitalInputsConfigs,
@@ -30,6 +31,7 @@ class ClimberComponent:
     SHAFT_RADIUS = 0.00733  # m
     FUDGE_FACTOR = 0.773  # FOR THE LIFE OF ME I DONT KNOW WHY. MAYBE THE BRAKE STAGE ISNT REALLY 1:1
 
+    has_indexed = tunable(False)
     MOTION_VOLTAGE = 8.0
 
     def __init__(self):
@@ -79,11 +81,12 @@ class ClimberComponent:
         )
 
         self.target_output = 0.0
-        self.has_indexed = False
 
+    @feedback
     def is_extended(self) -> bool:
         return self.switch_candi.get_s2_closed().value
 
+    @feedback
     def is_retracted(self) -> bool:
         return self.switch_candi.get_s1_closed().value
 
