@@ -14,5 +14,4 @@ class MyRobot(magicbot.MagicRobot):
         self.gamepad2 = wpilib.PS5Controller(1)
 
     def teleopPeriodic(self) -> None:
-        if self.gamepad.getAButton() or self.gamepad2.getCrossButton():
-            self.shooter.shoot(self.output_voltage)
+        pass
